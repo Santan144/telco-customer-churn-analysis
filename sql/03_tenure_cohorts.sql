@@ -1,3 +1,8 @@
+-- Purpose: Yearly tenure cohort breakdown to measure the early-lifecycle churn cliff
+-- Source:  expanded-future-511221-k9.Telco.Customer_churn
+-- Notes:   Buckets tenure (months) into Year 1 – Year 6 cohorts; ELSE 'invalid'
+--          flags any unexpected out-of-range values.
+
 WITH tenure_bin as
 (select churn, totalcharges, tenure,
 CASE WHEN tenure <= 12 THEN 'Year 1'
@@ -6,7 +11,7 @@ CASE WHEN tenure <= 12 THEN 'Year 1'
  WHEN tenure <= 48 THEN 'Year 4'
  WHEN tenure <= 60 THEN 'Year 5'
  WHEN tenure <= 72 THEN 'Year 6'
- else 'Year 7'
+ else 'invalid'
  END AS years_of_tenure
 from `expanded-future-511221-k9.Telco.Customer_churn`)
 
