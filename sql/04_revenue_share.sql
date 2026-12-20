@@ -1,3 +1,8 @@
+-- Purpose: Share of total lost churn revenue by yearly tenure cohort
+-- Source:  expanded-future-511221-k9.Telco.Customer_churn
+-- Notes:   Uses SUM(...) OVER () to divide each cohort's lost revenue by the
+--          grand total without collapsing rows. NULLIF guards against divide-by-zero.
+
 WITH tenure_bin as
 (select churn, totalcharges, tenure,
 CASE WHEN tenure <= 12 THEN 'Year 1'
