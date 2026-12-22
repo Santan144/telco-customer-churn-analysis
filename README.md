@@ -18,6 +18,7 @@ An analysis of **7,043** telco customer accounts identified **1,869** churned cu
 3. **Encourage autopay:** Guide electronic check users toward recurring card or bank-transfer billing.
 
 ## Data & Methodology Notes
+- **Dataset Source:** Public [Telco Customer Churn dataset on Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) (`WA_Fn-UseC_-Telco-Customer-Churn.csv`, originally provided by IBM Sample Data Sets).
 - **Source Table:** BigQuery `expanded-future-511221-k9.Telco.Customer_churn` (aligned with the Telco churn dataset).
 - **Tenure Alignment:** Built-in Tableau bins created an extra 7th bar due to interval boundaries on `tenure = 72`. Both the Tableau `db_churn` chart and BigQuery queries use explicit yearly cohorts (`Year 1` through `Year 6`, with an `invalid` guard for unexpected values).
 - **Lost Revenue Metric:** Cumulative `TotalCharges` summed across churned accounts (`churn = true`), with revenue share calculated via `SUM(...) OVER ()`.
