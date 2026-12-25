@@ -1,6 +1,6 @@
-# Telco Customer Churn — Executive Case Study
+# Telco Customer Churn — Executive Case Study (Part 1)
 
-**[View Interactive Dashboard on Tableau Public]([YOUR_TABLEAU_PUBLIC_URL](https://public.tableau.com/views/Book2_17977663460010/db_churn?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link))**
+**[View Interactive Dashboard on Tableau Public](https://public.tableau.com/views/Book2_17977663460010/db_churn?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)**
 
 ![Telco Customer Churn Dashboard](assets/dashboard_preview.png)
 
@@ -22,6 +22,11 @@ An analysis of **7,043** telco customer accounts identified **1,869** churned cu
 - **Source Table:** BigQuery `expanded-future-511221-k9.Telco.Customer_churn` (aligned with the Telco churn dataset).
 - **Tenure Alignment:** Built-in Tableau bins created an extra 7th bar due to interval boundaries on `tenure = 72`. Both the Tableau `db_churn` chart and BigQuery queries use explicit yearly cohorts (`Year 1` through `Year 6`, with an `invalid` guard for unexpected values).
 - **Lost Revenue Metric:** Cumulative `TotalCharges` summed across churned accounts (`churn = true`), with revenue share calculated via `SUM(...) OVER ()`.
+
+## Series Continuation (Part 2)
+This repository covers the retrospective diagnosis across **7,043** accounts (**1,869** churned / **~$2.86M** cumulative lost revenue; **5,174** retained).
+
+To operationalize those findings on the active base, continue in **[Telco Churn Risk & Retention Action Plan](https://github.com/Santan144/Telco-Churn-Risk---Retention-Action-Plan)**, which scores the **5,174** retained customers into risk tiers, quantifies **$729,442.80** in annualized revenue at risk, and packages the retention playbook and Tableau Public dashboard.
 
 ## Repository Structure
 ```text
